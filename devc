@@ -1,0 +1,4 @@
+./.venv/bin/python scripts/usb_descriptors.py --chip-id
+echo ""
+./.venv/bin/python scripts/firmware_boot.py
+
