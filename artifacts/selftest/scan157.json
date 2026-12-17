@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "channel": 157,
+    "band": "5GHz",
+    "width_mhz": 20,
+    "started_at": "2024-11-18T11:06:40+00:00",
+    "duration_s": 4.2,
+    "total_frames": 422,
+    "capture_caveat": "uplink capture rate 26-76% (drop_err=1); 'not seen' means 'not seen as TA/RA in this window'"
+  },
+  "aps": [
+    {
+      "bssid": "08:68:8d:91:8e:c4",
+      "beacons": 10,
+      "rssi": -43,
+      "ssid": "",
+      "channel": 149
+    }
+  ],
+  "clients": [
+    {
+      "mac": "1a:5a:ed:c5:a9:20",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 5,
+      "rssi_mean": -44.0,
+      "rssi_max": -44,
+      "ttl_set": [
+        128
+      ],
+      "is_windows": true,
+      "tid_set": [
+        6
+      ],
+      "a_msdu": true,
+      "top_ports": [
+        "UDP/137"
+      ]
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:21",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -45.0,
+      "rssi_max": -45,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [],
+      "a_msdu": false,
+      "top_ports": []
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:22",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -46.0,
+      "rssi_max": -46,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [
+        6
+      ],
+      "a_msdu": true,
+      "top_ports": []
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:23",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -47.0,
+      "rssi_max": -47,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [],
+      "a_msdu": false,
+      "top_ports": []
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:24",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -48.0,
+      "rssi_max": -48,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [
+        6
+      ],
+      "a_msdu": true,
+      "top_ports": []
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:25",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -44.0,
+      "rssi_max": -44,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [],
+      "a_msdu": false,
+      "top_ports": []
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:26",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -45.0,
+      "rssi_max": -45,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [
+        6
+      ],
+      "a_msdu": true,
+      "top_ports": []
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:27",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -46.0,
+      "rssi_max": -46,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [],
+      "a_msdu": false,
+      "top_ports": []
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:28",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -47.0,
+      "rssi_max": -47,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [
+        6
+      ],
+      "a_msdu": true,
+      "top_ports": []
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:29",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -48.0,
+      "rssi_max": -48,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [],
+      "a_msdu": false,
+      "top_ports": []
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:2a",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -44.0,
+      "rssi_max": -44,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [
+        6
+      ],
+      "a_msdu": true,
+      "top_ports": []
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:2b",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -45.0,
+      "rssi_max": -45,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [],
+      "a_msdu": false,
+      "top_ports": []
+    },
+    {
+      "mac": "1a:5a:ed:c5:a9:2c",
+      "associated_to": "08:68:8d:91:8e:c4",
+      "association_proof": [
+        "unicast_downlink"
+      ],
+      "downlink_frames": 30,
+      "uplink_frames": 0,
+      "rssi_mean": -46.0,
+      "rssi_max": -46,
+      "ttl_set": [],
+      "is_windows": false,
+      "tid_set": [
+        6
+      ],
+      "a_msdu": true,
+      "top_ports": []
+    }
+  ],
+  "relay_only": [
+    {
+      "mac": "50:2b:73:a9:6c:d7",
+      "addr3_frames": 17,
+      "note": "never seen as TA/RA — likely wired device via multicast flood"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mmcd"
+version = "0.4.0"
+description = "MT7921AU 802.11 toolkit for macOS Apple Silicon, targeting MacBook Air M1"
+readme = "README.md"
+requires-python = ">=3.15"
+keywords = [
+    "802.11",
+    "Apple Silicon",
+    "BPF",
+    "libusb",
+    "M1",
+    "macOS",
+    "MT7921AU",
+    "MT7961",
+    "MT76",
+    "radiotap",
+    "Wi-Fi",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: MacOS X",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+    "Topic :: System :: Networking :: Monitoring",
+]
+dependencies = []
+
+[project.optional-dependencies]
+radio = ["pyusb>=1.2,<2"]
+tui = ["textual>=8.2,<9"]
+
+[project.scripts]
+mmcd = "mmcd.cli.main:main"
+mmcd-scan = "mmcd.cli.scan:main"
+mmcd-hop = "mmcd.cli.hop:main"
+mmcd-a0 = "mmcd.cli.a0:main"
+mmcd-doctor = "mmcd.cli.doctor:main"
+mmcdvo = "mmcdvo.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+mmcd = ["py.typed"]
