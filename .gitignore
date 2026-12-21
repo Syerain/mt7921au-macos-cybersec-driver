@@ -1,4 +1,4 @@
-# Python 缓存与构建产物
+# python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -10,14 +10,15 @@ venv/
 build/
 dist/
 
-# 只读参考仓库与固件：外部资料，不纳入本项目
+# 参考仓库与固件
 /ref/
 /firmware/
 
-# 私有内部文档：不随公开仓库发布
-/docu/
+# 私有文档
+/docs/
 
-# 真实空口采集与验收产物：不入库
+# 产物
+/artifacts/
 /artifacts/real-*/
 /artifacts/manual-*/
 /artifacts/selftest/real_*
@@ -26,6 +27,6 @@ dist/
 *.bad
 *.log
 
-# 本地运行产物
+# 运行产物
 /.env
 .DS_Store
