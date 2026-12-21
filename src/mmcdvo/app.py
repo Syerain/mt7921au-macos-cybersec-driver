@@ -84,9 +84,8 @@ from .runner import (
 
 A0_SAFETY_TEXT = (
     "安全提示：bpf-write-probe、bpf-srcmac-check、bpf-loopback-check、hoststack-check "
-    "会向物理网卡发送测试帧。4 个发帧子命令默认 dry-run（不追加 --i-know-this-transmits，不发帧）；"
-    "仅显式打开“确认发送测试帧”开关才真发帧，且启动后自动复位。真发帧需 root（例如 sudo 启动 mmcdvo）"
-    "与独立观察者确认；详见用户手册 A0 安全说明。"
+    "会向物理网卡发送测试帧. 子命令默认 dry-run ;"
+    "仅显式打开开关才实际发帧，启动后自动复位. 注意可能需要 root/sudo"
 )
 
 TAB_ACTION = {
@@ -371,15 +370,15 @@ def _cancelled_result(plan: CommandPlan, started: float, error: str | None = Non
         stderr="",
         duration_s=time.monotonic() - started,
         status=STATUS_CANCELLED,
-        error=error or "作业被取消，子进程已终止",
+        error=error or "作业取消，子进程终止",
     )
 
 
 class MmcdvoApp(App):
     """mmcdvo Textual application."""
 
-    TITLE = "mmcdvo · MT7921AU 安全研究前端"
-    SUB_TITLE = "mmcd 0.4.0 · Textual 前端"
+    TITLE = "mmcdvo | 无线安全研究前端"
+    SUB_TITLE = "mmcd 0.4.0"
     CSS = CSS
     BINDINGS = [
         Binding("q", "quit", "退出"),
@@ -444,8 +443,8 @@ class MmcdvoApp(App):
 
     def _compose_doctor(self) -> ComposeResult:
         yield Static(
-            "只读体检：运行 mmcd doctor --json，不发送帧、不打开 USB 句柄。"
-            "退出码 1 表示目标机未就绪（报告 ok=false），不是执行失败。",
+            "只读体检-不发帧,不打开 USB 句柄。"
+            "exit 1 表示机器未就绪(ok=false)而非执行失败",
             classes="intro",
             markup=False,
         )
@@ -465,7 +464,7 @@ class MmcdvoApp(App):
     def _compose_scan(self) -> ComposeResult:
         yield Static(
             "单信道客户端扫描：默认 live 实时采集；pcap 回放需显式填写文件路径，"
-            "artifacts/selftest 下为合成样例，不是真实采集。",
+            "artifacts/selftest 下为合成样例，非真实采集。",
             classes="intro",
             markup=False,
         )
@@ -568,7 +567,7 @@ class MmcdvoApp(App):
                 id="hop-band",
             )
             yield Label("驻留 秒")
-            yield Input(value="2", placeholder="仅 live；每信道驻留秒数", id="hop-dwell")
+            yield Input(value="2", placeholder="仅 live；每信道驻留时间(s)", id="hop-dwell")
             yield Label("轮数")
             yield Input(value="5", placeholder="仅 live；例如 5", id="hop-rounds")
             yield Label("输出 JSON")

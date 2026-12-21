@@ -13,9 +13,8 @@ import sys
 from . import __version__
 
 DESCRIPTION = (
-    "mmcdvo: MT7921AU 安全研究工具栈（mmcd）的 Textual 终端前端。"
+    "mmcdvo: 无线安全研究工具mmcd的tui前端。"
     "所有动作通过 python -m mmcd 子进程执行并解析 stdout JSON；"
-    "本前端不导入 mmcd 内部模块，也不直接访问无线设备。"
 )
 
 EPILOG = (
