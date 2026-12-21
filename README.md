@@ -20,7 +20,7 @@
 - 被动捕获指定信道上的80211帧
 - pcap离线回放
 - 设备类型识别
-- 捕获的FCS坏帧可选保存.
+- 捕获的FCS坏帧可选保存
 - 帧构造与注入
 - 基于 `textual` 的 `mmcdvo` tui 前端
 - USB复位/枚举失败时自动重试
@@ -39,6 +39,10 @@ ref/                   只读参考驱动（不随仓库分发，需自行获取
 ## 部署
 
 ```bash
+# 克隆本仓库
+git clone https://github.com/Syerain/mt7921au-macos-cybersec-driver
+cd ./mt7921au-macos-cybersec-driver
+
 # 取得参考驱动，并使用其自带的 setup.sh 准备依赖与固件
 git clone https://github.com/Network-Weather/mt76-usb-macos.git ref/mt76-usb-macos-main
 cd ref/mt76-usb-macos-main
@@ -95,7 +99,9 @@ export MMCD_FW_DIR="$PWD/firmware"
 | `mmcd hop --all --dwell 2` | 2.4GHz 与 5GHz 双频段设备扫描 |
 | `mmcd a0 <subcommand>` | A0 平台检查，`mmcd a0 --help` 查看 |
 
-`scan` 与 `hop` 的 `--band` 仅接受 2.4GHz 与 5GHz；`--width` 仅 20、40、80 MHz，其中 2.4GHz 仅支持 20 MHz；非法组合在打开设备前返回退出码 2。
+程序会自行校验参数合法性，非法参数将 `return 2`
+
+注意 2.4GHz 信道支持的频宽有且仅有 20MHz. 另外，越高的频宽对网卡性能和wifi信号的要求就越严格，可能会导致丢包、发热或其他意料之外的情况.
 
 ## mmcdvo
 
@@ -108,8 +114,6 @@ mmcdvo --version
 mmcdvo --timeout 60
 ```
 
-使用说明见 [docs/mmcdvo-user-manual.md](docs/mmcdvo-user-manual.md)。
-
 ## 离线测试
 
 ```bash
@@ -120,19 +124,19 @@ PYTHONPATH=src python -m unittest discover -s tests -t . -q
 python -m unittest discover -s tests -t . -q
 ```
 
-- 本地无 Textual：675 项通过，31 项 TUI 测试跳过；未放置 `ref/` 时另有 1 项参考驱动清单测试跳过。
-- 目标机 Python 3.15.3 + Textual 8.2.8：675 项全部通过（约 70 秒）。
-- 目标机 Python 3.14.10：675 项全部通过（约 90 秒）；该环境 `mmcd doctor` 会按 3.15 基线将 `runtime.python` 判为未就绪。
-- 未放置 `ref/` 时，参考驱动清单测试会自动跳过；离线测试不需要真实设备、root、发射或网络。
+未放置 `ref/` 时，参考驱动清单测试会自动跳过；离线测试不需要真实设备、root、发射或网络.
 
-## 已知限制
+## 注意事项与已知限制
 
-- 上游为`mt76`当本项目不保证对`MT7921AU`以外的网卡芯片的支持.
+- 无线网卡的能力除了芯片外，还高度取决于制造商的设计方案. 比如某些制造商的固件中可能禁用`monitor mode`.
+- 主动注入需要`sudo` 
+- 上游驱动支持范围为`mt76`家族，但本项目不保证对`MT7921AU`以外的网卡芯片的支持.
 - 主动的帧构造与注入尚未经过充分测试验证.
-- 首次从 USB2 开始时，上游驱动的 `dev.reset()` 可能使设备重新枚举到 USB3；libusb 1.0.30 可能在等待约 10 秒后超时。`mmcd` 会拦截复位失败、关闭旧句柄并重试一次；二次失败会给出 `safe_replug` 提示并 `return 2`，不再产生 SIGSEGV.
+- 首次从 USB2 开始时，上游驱动的 `dev.reset()` 可能使设备重新枚举到 USB3
+- libusb 可能在等待约 10 秒后超时，上游驱动在这时会抛出`SIGSEGV`错误并退出. `mmcd` 会拦截复位失败、关闭旧句柄并重试一次；二次失败会给出 `safe_replug` 提示并 `return 2`
 - 被动采集存在上行捕获率限制；`absent` 或 `not seen` 的文本提示只代表在调谐驻留的时间窗口内未观测到，而不能证明设备不存在.
 
 ## 依赖与许可
 
 - 参考驱动 `mt76-usb-macos` 不随本仓库分发，请从 <https://github.com/Network-Weather/mt76-usb-macos> 获取并遵守其许可证.
-- MediaTek 固件由 `mt76-usb-macos` 的 `setup.sh` 或 linux-firmware 获取，受 MediaTek 许可约束，不随本仓库分发。
+- MediaTek 固件由 `mt76-usb-macos` 的 `setup.sh` 或 linux-firmware 获取，受 MediaTek 许可约束，不随本仓库分发.
