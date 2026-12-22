@@ -9,7 +9,7 @@
 | field | value|
 | --- | --- |
 | macOS | 14.5 |
-| cpu | applesilicon M1|
+| cpu | Apple M1|
 | python | `3.15` |
 | pyusb | `1.2` |
 
